@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!DOCTYPE search SYSTEM "behaviorsearch.dtd">
+<search>
+    <bsearchVersionNumber>1.10</bsearchVersionNumber>
+    <modelInfo>
+        <modelFile>C:\&#1061;&#1053;&#1059;&#1056;&#1045;\&#1052;&#1072;&#1075;\&#1082;&#1091;&#1088;&#1089; 6\1\&#1050;&#1057;&#1030;&#1052;\&#1051;&#1088;\models\Traffic Grid.nlogox</modelFile>
+        <modelSetupCommands>setup</modelSetupCommands>
+        <modelStepCommands>go</modelStepCommands>
+        <modelStopCondition>ticks &gt;= ticks-per-cycle * 6</modelStopCondition>
+        <modelStepLimit>601</modelStepLimit>
+        <modelMetricReporter>mean [wait-time] of turtles</modelMetricReporter>
+        <modelMeasureIf>ticks &gt; ticks-per-cycle</modelMeasureIf>
+    </modelInfo>
+    <fitnessInfo>
+        <fitnessMinimized>true</fitnessMinimized>
+        <fitnessCollecting>MEAN_ACROSS_STEPS</fitnessCollecting>
+        <fitnessSamplingReplications>5</fitnessSamplingReplications>
+        <fitnessCombineReplications>MEAN</fitnessCombineReplications>
+    </fitnessInfo>
+    <searchSpace>
+        <paramSpec>["grid-size-y" [3 1 9]]</paramSpec>
+        <paramSpec>["grid-size-x" [3 1 9]]</paramSpec>
+        <paramSpec>["num-cars" [1 10 200]]</paramSpec>
+        <paramSpec>["speed-limit" [0.1 0.1 1]]</paramSpec>
+        <paramSpec>["ticks-per-cycle" [1 1 100]]</paramSpec>
+    </searchSpace>
+    <searchMethod type="RandomSearch"/>
+    <chromosomeRepresentation type="GrayBinaryChromosome"/>
+    <caching>true</caching>
+    <evaluationLimit>100</evaluationLimit>
+    <bestCheckingNumReplications>0</bestCheckingNumReplications>
+</search>
